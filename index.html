@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 게임 연대기 (A Gamer's Odyssey)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Do+Hyeon&family=Gothic+A1:wght@400;800&family=Jua&family=Orbitron:wght@800;900&family=Pretendard:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 전역 스타일 리셋 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #050508;
+            color: #ffffff;
+            font-family: 'Pretendard', sans-serif;
+            overflow-x: hidden;
+        }
+        section {
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+        }
+
+        .next-btn {
+            margin-top: 2rem;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        /* --- [INTRO] 웰컴 스크린 --- */
+        #intro {
+            background: radial-gradient(circle, #1a1a3a 0%, #070714 100%);
+            font-family: 'Orbitron', sans-serif;
+        }
+        #intro .box {
+            border: 4px dashed #00ff66;
+            background: rgba(0,0,0,0.8);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+            max-width: 650px;
+            border-radius: 12px;
+        }
+        .intro-title { font-size: 3rem; color: #00ff66; text-shadow: 0 0 15px #00ff66; font-weight: 900; }
+        .intro-btn {
+            background: transparent; border: 2.5px solid #00ff66; color: #00ff66;
+            padding: 1rem 3rem; font-size: 1.4rem; cursor: pointer; font-weight: bold;
+            margin-top: 2rem; animation: blink 1.5s infinite;
+        }
+        .intro-btn:hover { background: #00ff66; color: #000; box-shadow: 0 0 20px #00ff66; }
+
+        /* --- [STAGE 1] 포켓몬스터 골드 (게임보이 컬러 하드웨어 오마주) --- */
+        #stage1 { background-color: #2c2541; }
+        .gameboy-device {
+            background: #4a3f75;
+            border-radius: 20px 20px 60px 20px;
+            padding: 2.5rem 2rem 4rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 0px #221c33, 0 30px 40px rgba(0,0,0,0.6);
+            font-family: 'Courier Prime', monospace;
+        }
+        .gameboy-screen {
+            background: #8baf9a; 
+            border: 20px solid #222;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: #0f2416; 
+            text-align: left;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        .gb-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 0.5rem; color: #0f2416; font-family: 'Courier Prime', monospace; }
+        .gb-desc { font-size: 0.95rem; line-height: 1.6; word-break: keep-all; font-weight: bold; }
+        .pokemon-sprite {
+            width: 50px; height: 50px; background: #0f2416; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            margin-bottom: 1rem; animation: hop 0.6s infinite alternate;
+        }
+        #stage1 .next-btn {
+            background: #222; color: #8baf9a; width: 100%; font-family: 'Courier Prime', monospace; margin-top: 1.5rem; border: 2px solid #0f2416;
+        }
+        #stage1 .next-btn:hover { background: #0f2416; color: #fff; }
+
+        /* --- [STAGE 2] 메이플스토리 (윈도우 창 및 파스텔 입체 무드) --- */
+        #stage2 {
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            font-family: 'Jua', sans-serif;
+        }
+        .maple-window {
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px solid #ff793f; 
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            color: #2c3e50; 
+            box-shadow: 0 12px 0px rgba(220, 100, 40, 0.2);
+            overflow: hidden;
+        }
+        .maple-header {
+            background: #ff793f; padding: 0.6rem; color: white; display: flex; justify-content: space-between; font-size: 0.9rem;
+        }
+        .maple-body { padding: 2.5rem 2rem; text-align: center; }
+        .maple-title { font-size: 2.6rem; color: #ff793f; margin-bottom: 1rem; font-family: 'Do Hyeon', sans-serif; }
+        .maple-graphic { font-size: 3.5rem; margin-bottom: 1rem; animation: floaty 2s ease-in-out infinite; }
+        #stage2 .next-btn { background: #ff793f; color: #fff; box-shadow: 0 4px 0 #cb5320; }
+        #stage2 .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cb5320; }
+
+        /* --- [STAGE 3] 리그 오브 레전드 (사선 프레임 복구 + 로고 엠블럼 연동) --- */
+        #stage3 {
+            background: linear-gradient(135deg, #050b14 0%, #0a222d 100%);
+            font-family: 'Gothic A1', sans-serif;
+        }
+        .lol-frame {
+            border: 2px solid #c8aa6e; 
+            background: #091428;
+            width: 100%;
+            max-width: 650px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            transform: skewY(-1.5deg); /* 이전의 유니크한 쿼터뷰 사선 물리 구조 복구 */
+            box-shadow: 0 0 30px rgba(0, 90, 130, 0.4);
+        }
+        .lol-title { font-size: 2.8rem; color: #f0e6d2; font-weight: 800; letter-spacing: 1px; text-shadow: 0 0 10px rgba(200,170,110,0.3); }
+        
+        /* ★ 복구된 레이아웃 내부에 완벽히 정착시킨 마름모 L 로고 아이콘 ★ */
+        .lol-icon-badge {
+            width: 55px; height: 55px; background: #005a82; margin: 0 auto 1.5rem;
+            transform: rotate(45deg); border: 2.5px solid #c8aa6e; box-shadow: 0 0 20px #00beff;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .lol-icon-badge span {
+            transform: rotate(-45deg); font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem; font-weight: 900; color: #f0e6d2; text-shadow: 0 0 6px #c8aa6e;
+        }
+
+        #stage3 .next-btn { background: transparent; color: #c8aa6e; border: 2px solid #c8aa6e; text-transform: uppercase; }
+        #stage3 .next-btn:hover { background: #c8aa6e; color: #091428; font-weight: bold; }
+
+        /* --- [STAGE 4] 젤다의 전설 BotW (대형 스위치 기기 단일 박스 상자화) --- */
+        #stage4 {
+            background: linear-gradient(180deg, #bfe3ed 0%, #ebf7f9 100%); 
+            font-family: 'Pretendard', sans-serif;
+        }
+        
+        /* ★ 스위치 콘솔 기기 자체를 거대한 상자로 확장 구현 ★ */
+        .switch-hardware-box {
+            display: flex;
+            width: 100%;
+            max-width: 750px;
+            height: 440px;
+            background: #1a1b1e;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            overflow: hidden;
+            border: 4px solid #23374d;
+        }
+        
+        /* 네온 블루 좌측 조이콘 상자 */
+        .hardware-joycon-l {
+            width: 90px; background: #00a8cc; border-right: 4px solid #23374d;
+            display: flex; flex-direction: column; justify-content: space-between; padding: 3rem 0; align-items: center;
+        }
+        /* 네온 레드 우측 조이콘 상자 */
+        .hardware-joycon-r {
+            width: 90px; background: #ff4d6d; border-left: 4px solid #23374d;
+            display: flex; flex-direction: column; justify-content: space-between; padding: 3rem 0; align-items: center;
+        }
+        
+        /* 내부 하드웨어 아날로그 스틱 및 아날로그 버튼 묘사 */
+        .hw-stick { width: 32px; height: 32px; background: #1a1b1e; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); }
+        .hw-btn-group { display: grid; grid-template-columns: repeat(3, 10px); gap: 6px; justify-content: center; width: 100%; }
+        .hw-dot { width: 10px; height: 10px; background: #1a1b1e; border-radius: 50%; }
+        .hw-dot.center { grid-column: 2; }
+        
+        /* 기기 대화면 중심 액정 스크린 (콘텐츠 박스) */
+        .hardware-screen {
+            flex: 1; background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px); padding: 3rem 2rem; color: #23374d;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+
+        .zelda-title { font-size: 2.6rem; color: #007a99; font-weight: 900; letter-spacing: -1px; margin-bottom: 0.5rem; }
+        #stage4 .next-btn { background: #23374d; color: #fff; border-radius: 20px; padding: 0.8rem 2.5rem; }
+        #stage4 .next-btn:hover { background: #00a8cc; transform: translateY(-2px); }
+
+        /* --- [STAGE 5] 슬레이 더 스파이어 2 (클래스별 색상 카드 매칭) --- */
+        #stage5 {
+            background: #0f0212;
+            font-family: 'Pretendard', sans-serif;
+        }
+        .sts-dashboard {
+            background: #190520;
+            border-radius: 12px;
+            border: 2px solid #e63946;
+            box-shadow: 0 0 35px rgba(230, 57, 70, 0.25);
+            width: 100%;
+            max-width: 640px;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .sts-title { font-size: 2.8rem; color: #e63946; font-weight: 900; text-shadow: 0 0 10px rgba(230,57,70,0.4); margin-bottom: 1.5rem; }
+        
+        .sts-deck { display: flex; gap: 15px; justify-content: center; margin-bottom: 2rem; }
+        .sts-card-obj {
+            width: 55px; height: 85px; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.6); transition: transform 0.2s;
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+        .card-red { background: #800f19; border: 2px solid #ff4d6d; box-shadow: 0 0 15px rgba(255,77,109,0.4); transform: rotate(-6deg); }
+        .card-green { background: #0f5e38; border: 2px solid #2ec4b6; box-shadow: 0 0 15px rgba(46,196,182,0.4); transform: translateY(-8px) scale(1.05); }
+        .card-blue { background: #0b4f6c; border: 2px solid #01baef; box-shadow: 0 0 15px rgba(1,186,239,0.4); transform: rotate(6deg); }
+
+        #stage5 .next-btn { background: #e63946; color: #fff; font-weight: bold; width: 100%; }
+        #stage5 .next-btn:hover { background: #fff; color: #e63946; }
+
+        /* --- [OUTRO] 엔드 스크린 --- */
+        #outro { background: #07080b; }
+        .interactive-zone {
+            margin-top: 2.5rem; background: #131622; padding: 2rem; border-radius: 12px; border: 1px solid #222638; width: 100%; max-width: 550px;
+        }
+        .input-group { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+        .game-input { padding: 0.8rem; border-radius: 6px; border: 1px solid #31374d; background: #07080b; color: #fff; width: 70%; font-size: 1rem; }
+        .submit-btn { background: #00ff66; color: #000; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .submit-btn:hover { background: #fff; }
+        .board-list { list-style: none; text-align: left; }
+        .board-item { padding: 0.7rem; border-bottom: 1px solid #222638; font-size: 0.95rem; animation: fadeIn 0.4s ease; }
+
+        /* --- 키프레임 애니메이션 --- */
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        @keyframes hop { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .stage-tag { font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.4rem; font-weight: bold; }
+        .stage-concept { font-size: 1.25rem; margin-bottom: 1.5rem; font-weight: bold; }
+        .stage-desc { font-size: 1.05rem; line-height: 1.7; word-break: keep-all; }
+    </style>
+</head>
+<body>
+
+    <section id="intro">
+        <div class="box">
+            <h1 class="intro-title">나의 게임 연대기</h1>
+            <p style="color: #00ff66; font-size: 1rem; margin: 0.5rem 0 2rem; letter-spacing: 4px;">A GAMER'S ODYSSEY</p>
+            <p style="line-height: 1.8; word-break: keep-all; opacity: 0.8;">
+                "수많은 플레이 끝에 가슴에 남은 다섯 개의 세계"<br>
+                어릴 적 작은 게임기 앞 모험부터 지금 손끝의 컨트롤러까지,<br> 한 게이머의 발자취를 세대별 비주얼로 따라갑니다.
+            </p>
+            <button class="intro-btn" onclick="goTo('stage1')">START GAME</button>
+        </div>
+    </section>
+
+    <section id="stage1">
+        <div class="gameboy-device">
+            <div class="gameboy-screen">
+                <div class="pokemon-sprite"></div>
+                <div class="stage-tag" style="color: #1c3d27;">STAGE 01 • 1999</div>
+                <h2 class="gb-title">포켓몬스터 골드</h2>
+                <p class="stage-concept" style="color: #1c3d27; margin-bottom: 1rem;">[내 인생 모험의 첫걸음]</p>
+                <p class="gb-desc">
+                    작은 보라색 게임보이 하우징 속, 연두색 액정 화면이 내 첫 모험 테마파크였어. 
+                    리아코를 고르고 성도지방을 누비던 그 시절엔, 눈앞의 거친 픽셀 하나하나가 살아있는 생명체처럼 생생했지. 
+                    아직도 진화 음악을 들으면 가슴이 뛰어.
+                </p>
+                <button class="next-btn" onclick="goTo('stage2')">NEXT STAGE ▷</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="stage2">
+        <div class="maple-window">
+            <div class="maple-header">
+                <span>🍁 MapleChronicle.exe</span>
+                <span>[－] [ㅁ] [Ｘ]</span>
+            </div>
+            <div class="maple-body">
+                <div class="maple-graphic">🍄</div>
+                <div class="stage-tag">STAGE 02 • 2003</div>
+                <h2 class="maple-title">메이플스토리</h2>
+                <p class="stage-concept" style="color: #e65100;">"처음으로 다른 모험가들을 만나다"</p>
+                <p class="stage-desc">
+                    주황버섯을 잡고 헤네시스 사냥터에 앉아 있으면 시간 가는 줄 몰랐던 시절이야. 
+                    "님 인맥 구함?" 한마디에 친구가 되고, 초록색 숲 배경 속에서 다 함께 수다를 떨던 따뜻함. 
+                    모니터를 넘어 사람과 연결되는 설렘을 처음 가르쳐준 세상이었어.
+                </p>
+                <button class="next-btn" onclick="goTo('stage3')">NEXT STAGE ▷</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="stage3">
+        <div class="lol-frame">
+            <div class="lol-icon-badge"><span>L</span></div>
+            <div class="stage-tag" style="color: #c8aa6e;">STAGE 03 • 2011</div>
+            <h2 class="lol-title">리그 오브 레전드</h2>
+            <p class="stage-concept" style="color: #00beff; font-weight: bold;">"치열하게 경쟁하고 함께 웃었던 전장"</p>
+            <p class="stage-desc" style="opacity: 0.9;">
+                소환사의 협곡에서 보낸 밤들은 뜨거웠고 치열했어. 
+                친구들과 피시방에 모여 "나이스!"를 외치며 승리와 패배의 짜릿함을 나눴지. 
+                단순한 오락을 넘어 팀워크와 승부욕을 불태우게 한, 내 청춘의 가장 강렬한 메탈릭 전장이야.
+            </p>
+            <button class="next-btn" onclick="goTo('stage4')">NEXT STAGE ▷</button>
+        </div>
+    </section>
+
+    <section id="stage4">
+        <div class="switch-hardware-box">
+            <div class="hardware-joycon-l">
+                <div class="hw-stick"></div>
+                <div class="hw-btn-group">
+                    <div class="hw-dot center"></div><div class="hw-dot"></div><div class="hw-dot"></div>
+                </div>
+            </div>
+            
+            <div class="hardware-screen">
+                <div class="stage-tag">STAGE 04 • 2017</div>
+                <h2 class="zelda-title">젤다의 전설 BotW</h2>
+                <p class="stage-concept" style="color: #007a99;">"자유라는 단어를 게임으로 배우다"</p>
+                <p class="stage-desc" style="font-size: 0.98rem;">
+                    시카 슬레이트를 치켜들고 하이랄 성을 바라보던 첫 순간의 충격을 잊을 수 없어. 
+                    보이는 모든 산을 오르고, 바람을 타고 날아다니며 깨달았지. 
+                    게임이 나에게 이토록 광활하고 고요한 '자유'의 감각을 선물할 수 있다는 걸 말이야.
+                </p>
+                <button class="next-btn" onclick="goTo('stage5')">NEXT STAGE ▷</button>
+            </div>
+            
+            <div class="hardware-joycon-r">
+                <div class="hw-btn-group">
+                    <div class="hw-dot"></div><div class="hw-dot center"></div><div class="hw-dot"></div>
+                </div>
+                <div class="hw-stick"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stage5">
+        <div class="sts-dashboard">
+            <div class="sts-deck">
+                <div class="sts-card-obj card-red">⚔️</div>
+                <div class="sts-card-obj card-green">🦅</div>
+                <div class="sts-card-obj card-blue">🔮</div>
+            </div>
+            <div class="stage-tag" style="color: #ffb7b2;">STAGE 05 • 2026</div>
+            <h2 class="sts-title">슬레이 더 스파이어 2</h2>
+            <p class="stage-concept" style="color: #ff4d6d;">"카드를 고르는 매 순간이 즐거운 지금"</p>
+            <p class="stage-desc">
+                현대적인 다크 판타지 스타일로 돌아온 탑의 세계에서 나는 여전히 등반 중이야. 
+                매 턴 최선의 카드를 고르고 시너지를 고민하는 뇌지컬의 재미. 
+                내 선택 하나하나가 역사를 만드는, 지금 가장 몰입해 있는 완벽한 덱빌딩의 세계지.
+            </p>
+            <button class="next-btn" onclick="goTo('outro')">FINAL STEP ▷</button>
+        </div>
+    </section>
+
+    <section id="outro">
+        <div style="text-align: center; width: 100%; max-width: 600px; padding: 0 1rem;">
+            <h2 style="font-size: 2.8rem; margin-bottom: 1rem; color: #00ff66; font-family: 'Orbitron', sans-serif;">YOUR TURN</h2>
+            <p style="line-height: 1.8; word-break: keep-all; opacity: 0.8;">
+                저의 20여 년에 걸친 게임 연대기는 여기까지입니다.<br>
+                <strong>당신의 심장을 뛰게 했던 인생 게임은 무엇인가요?</strong>
+            </p>
+
+            <div class="interactive-zone">
+                <div class="input-group">
+                    <input type="text" id="gameInput" class="game-input" placeholder="추억의 인생 게임을 적어보세요...">
+                    <button class="submit-btn" onclick="addGame()">새기기</button>
+                </div>
+                <ul class="board-list" id="boardList">
+                    <li class="board-item">🎮 누군가의 인생작: <strong>스타크래프트</strong></li>
+                    <li class="board-item">🎮 누군가의 인생작: <strong>바람의나라</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function goTo(targetId) {
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function addGame() {
+            const input = document.getElementById('gameInput');
+            const list = document.getElementById('boardList');
+            
+            if (input.value.trim() === '') {
+                alert('게임 이름을 입력해 주세요!');
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.className = 'board-item';
+            li.innerHTML = `🎮 누군가의 인생작: <strong>${input.value}</strong> (방금 추가됨)`;
+            
+            list.insertBefore(li, list.firstChild);
+            input.value = '';
+        }
+    </script>
+</body>
+</html>
