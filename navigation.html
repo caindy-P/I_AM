@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 연대기 네비게이션 컴포넌트</title>
+    <!-- 프리텐다드 및 게이밍 테마 전용 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050508;
+            color: #ffffff;
+            font-family: 'Pretendard', sans-serif;
+            min-height: 100vh;
+            padding-top: 80px; /* 네비게이션 바 고정 영역 공간 확보 */
+        }
+
+        /* -------------------------------------------------------------
+           [NAVBAR COMPONENT STYLES] - 여기서부터 복사해서 사용하세요
+        ------------------------------------------------------------- */
+        /* */
+        .arcade-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 70px;
+            background: rgba(13, 14, 22, 0.85); /* 세련된 반투명 다크 블루 */
+            backdrop-filter: blur(12px); /* 뒷배경 유리 효과 */
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 100%;
+        }
+
+        /* 로고 구역 */
+        .nav-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: text-shadow 0.3s ease;
+        }
+
+        .nav-brand span {
+            color: #00ff66; /* 시그니처 네온 그린 */
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+        }
+
+        .nav-brand:hover {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* 네비게이션 메뉴 목록 구역 */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            height: 100%;
+        }
+
+        .nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            position: relative;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+
+        /* 호버 시 효과 */
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ★ 핵심 요구사항: 현재 활성화된 페이지 상태 표현 (.active) ★ */
+        .nav-link.active {
+            color: #00ff66; /* 네온그린 텍스트 변경 */
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+            background: rgba(0, 255, 102, 0.08); /* 배경 은은한 불빛 발산 */
+        }
+
+        /* 활성화 상태의 하단 네온 언더라인 이펙트 */
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; /* 네비게이션 바 하단 선에 맞물리도록 배치 */
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: #00ff66;
+            border-radius: 2px;
+            box-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.6; box-shadow: 0 0 8px #00ff66; }
+            to { opacity: 1; box-shadow: 0 0 15px #00ff66, 0 0 25px #00ff66; }
+        }
+
+        /* -------------------------------------------------------------
+           [MOBILE RESPONSIVE NAVIGATION] - 모바일 가로 스크롤 최적화
+        ------------------------------------------------------------- */
+        /* */
+        @media (max-width: 900px) {
+            .nav-container {
+                padding: 0 1rem;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+            }
+            
+            .arcade-navbar {
+                height: auto;
+                padding: 0.8rem 0;
+            }
+
+            .nav-brand {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            /* 모바일 환경에서는 좁은 영역에 구겨 넣지 않고, 슬라이드 하듯 가로스크롤 유도 */
+            .nav-menu {
+                width: 100vw;
+                padding: 0 1rem 0.5rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start;
+                gap: 0.5rem;
+            }
+
+            /* 가로 스크롤바 미관 숨기기 */
+            .nav-menu::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-link {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .nav-link.active::after {
+                bottom: -5px;
+            }
+        }
+
+        /* -------------------------------------------------------------
+           [PREVIEW CONTROLLER & HELPERS] - 시뮬레이션용 보조 스타일 (복사 불필요)
+        ------------------------------------------------------------- */
+        /* */
+        .preview-workspace {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: #0d0e15;
+            border: 1px solid #1f2330;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .preview-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #00ff66;
+            font-weight: 800;
+        }
+
+        .sim-controller {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 2rem;
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .sim-btn {
+            background: #1d2136;
+            color: #fff;
+            border: 1px solid #31375c;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .sim-btn:hover {
+            background: #31375c;
+            border-color: #00ff66;
+        }
+
+        .sim-btn.active {
+            background: #00ff66;
+            color: #000;
+            border-color: #00ff66;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+        }
+
+        .code-usage-box {
+            text-align: left;
+            background: #050508;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border: 1px solid #1f2330;
+            font-family: monospace;
+            color: #a5b4fc;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="arcade-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">GAMER'S <span>ODYSSEY</span></a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active" id="link-index">초기화면</a>
+                </li>
+                <li class="nav-item">
+                    <a href="games.html" class="nav-link" id="link-games">게임소개</a>
+                </li>
+                <li class="nav-item">
+                    <a href="recommend.html" class="nav-link" id="link-recommend">이용자 추천</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="preview-workspace">
+        <h2 class="preview-title">네비게이션 컴포넌트 검증기 (3개 페이지 버전)</h2>
+        <p style="opacity: 0.7; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem;">
+            페이지 이동 없이 Canvas 브라우저 상에서 각 탭 클릭 시 어떤 테마 하이라이트가 전개되는지 볼 수 있습니다.<br>
+            아래 조작 버튼을 눌러 각 페이지에 복사했을 때의 가상 활성화 모습을 테스트하세요.
+        </p>
+
+        <div class="sim-controller">
+            <button class="sim-btn active" onclick="simulateActive('index')">초기화면</button>
+            <button class="sim-btn" onclick="simulateActive('games')">게임소개</button>
+            <button class="sim-btn" onclick="simulateActive('recommend')">이용자 추천</button>
+        </div>
+
+        <div class="code-usage-box">
+            <span style="color: #6366f1;">// 사용 가이드:</span><br>
+            예를 들어 <span style="color: #f43f5e;">games.html</span> 파일에 복사해서 쓸 때는<br>
+            게임소개 링크 코드를 <span style="color: #34d399;">&lt;a href="games.html" class="nav-link active"&gt;게임소개&lt;/a&gt;</span> 처럼<br>
+            <strong style="color: #00ff66;">active</strong> 클래스를 해당 파일에 맞게 배치해 주시면 됩니다.
+        </div>
+    </main>
+
+    <script>
+        // 미리보기 내 동적 검증을 위한 보조 자바스크립트
+        function simulateActive(pageId) {
+            // 네비게이션 상 실제 <a> 링크 전체 비활성화
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // 시뮬레이터 조작 버튼들 비활성화
+            const simButtons = document.querySelectorAll('.sim-btn');
+            simButtons.forEach(btn => btn.classList.remove('active'));
+
+            // 해당 타겟 아이디 타겟팅 처리
+            const targetLink = document.getElementById(`link-${pageId}`);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+
+            // 클릭한 버튼 활성화 비주얼 변경
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

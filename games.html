@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 게임 연대기 - Games</title>
+    <!-- 프리텐다드 및 게이밍 테마 전용 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- index.html의 폰트 세트에 게임소개 특화 폰트를 자연스럽게 매치하여 일괄 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Pretendard:wght@400;600;700;900&family=Courier+Prime:wght@700&family=Do+Hyeon&family=Gothic+A1:wght@400;800&family=Jua&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // STREAMING_CHUNK: Configuring custom Tailwind brand tokens...
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#00ff66',
+                        'brand-blue': '#00beff',
+                        navy: {
+                            dark: '#050508',
+                            light: '#111224',
+                            border: '#232742',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        jua: ['Jua', 'sans-serif'],
+                        dohyeon: ['Do Hyeon', 'sans-serif'],
+                        courier: ['Courier Prime', 'monospace'],
+                        gothic: ['Gothic A1', 'sans-serif'],
+                    },
+                    keyframes: {
+                        textBlink: {
+                            '0%': { opacity: '0.3' },
+                            '100%': { opacity: '1' }
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.3' }
+                        },
+                        bounce: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(6px)' }
+                        },
+                        hop: {
+                            '0%': { transform: 'translateY(0)' },
+                            '100%': { transform: 'translateY(-10px)' }
+                        },
+                        floaty: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        }
+                    },
+                    animation: {
+                        'text-blink': 'textBlink 1.2s infinite alternate',
+                        'start-blink': 'blink 1.5s infinite',
+                        'bounce-cue': 'bounce 1.5s infinite',
+                        'sprite-hop': 'hop 0.6s infinite alternate',
+                        'mushroom-float': 'floaty 2s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* STREAMING_CHUNK: Integrating classic active line glows with Tailwind... */
+        /* 하단 언더라인 네온 펄스 효과는 순수 CSS 애니메이션으로 정밀 보존 */
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: #00ff66;
+            border-radius: 2px;
+            box-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @media (max-width: 900px) {
+            .nav-link.active::after {
+                bottom: -5px;
+            }
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.6; box-shadow: 0 0 8px #00ff66; }
+            to { opacity: 1; box-shadow: 0 0 15px #00ff66, 0 0 25px #00ff66; }
+        }
+    </style>
+</head>
+<body class="bg-navy-dark text-white font-sans min-h-screen pt-[80px] overflow-x-hidden">
+
+    <!-- -------------------------------------------------------------
+       [NAVBAR COMPONENT] - index.html과 완벽하게 동일하게 완성된 공용 탑바
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Rendering the responsive arcade navigation bar... -->
+    <nav class="arcade-navbar fixed top-0 left-0 w-full h-[70px] max-[900px]:h-auto max-[900px]:py-3 bg-[#0d0e16]/85 backdrop-blur-[12px] border-b border-white/5 z-[9999] flex items-center justify-center shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300">
+        <div class="nav-container w-full max-w-[1200px] flex items-center justify-between px-8 max-[900px]:px-4 h-full max-[900px]:flex-col max-[900px]:justify-center max-[900px]:gap-[5px]">
+            <a href="index.html" class="nav-brand font-orbitron text-[1.4rem] max-[900px]:text-[1.2rem] font-black text-white no-underline tracking-[3px] flex items-center gap-2 transition-all duration-300 hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] max-[900px]:mb-2">
+                GAMER'S <span class="text-brand drop-shadow-[0_0_10px_rgba(0,255,102,0.5)]">ODYSSEY</span>
+            </a>
+            <ul class="nav-menu flex items-center gap-6 list-none h-full max-[900px]:w-screen max-[900px]:px-4 max-[900px]:pb-2 max-[900px]:overflow-x-auto max-[900px]:justify-start max-[900px]:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <li class="nav-item h-full flex items-center">
+                    <a href="index.html" class="nav-link text-[0.95rem] font-semibold text-white/70 no-underline px-4 py-2 rounded-md relative transition-all duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap hover:text-white hover:bg-white/5" id="link-index">초기화면</a>
+                </li>
+                <li class="nav-item h-full flex items-center">
+                    <a href="games.html" class="nav-link active text-[0.95rem] font-bold text-brand drop-shadow-[0_0_10px_rgba(0,255,102,0.4)] bg-brand/5 no-underline px-4 py-2 rounded-md relative transition-all duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap" id="link-games">게임소개</a>
+                </li>
+                <li class="nav-item h-full flex items-center">
+                    <a href="recommend.html" class="nav-link text-[0.95rem] font-semibold text-white/70 no-underline px-4 py-2 rounded-md relative transition-all duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap hover:text-white hover:bg-white/5" id="link-recommend">이용자 추천</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- -------------------------------------------------------------
+       [STAGE 1] 포켓몬스터 골드 (게임보이 컬러 투명 하우징 배경 질감)
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Designing Stage 1 section... -->
+    <section id="stage1" class="min-h-[calc(100vh-80px)] w-screen flex justify-center items-center px-6 py-16 relative bg-gradient-to-br from-[#1f1a3a] to-[#3a325d] before:content-[''] before:absolute before:inset-0 before:bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] before:bg-[size:8px_8px] before:opacity-70">
+        <div class="gameboy-device bg-[#4a3f75] rounded-[20px_20px_60px_20px] p-10 max-sm:p-6 pb-16 w-full max-w-[480px] shadow-[0_25px_0_#221c33,0_30px_40px_rgba(0,0,0,0.6)] font-courier relative z-10">
+            <div class="gameboy-screen bg-[#8baf9a] border-[20px] border-[#222] rounded-lg p-6 text-left shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]">
+                <!-- 8비트 정밀 몬스터볼 SVG 자산 -->
+                <svg class="pokemon-sprite w-[50px] h-[50px] mb-4 animate-sprite-hop" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="44" fill="#0f2416" />
+                    <!-- 구분선 슬릿 -->
+                    <rect x="6" y="47" width="88" height="6" fill="#8baf9a" />
+                    <circle cx="50" cy="50" r="14" fill="#8baf9a" stroke="#0f2416" stroke-width="4" />
+                    <circle cx="50" cy="50" r="6" fill="#0f2416" />
+                </svg>
+                <div class="stage-tag text-[0.8rem] tracking-[3px] uppercase text-[#1c3d27] mb-1 font-bold">STAGE 01 • 1999</div>
+                <h2 class="gb-title text-[1.8rem] font-bold text-[#0f2416] mb-2 font-courier">포켓몬스터 골드</h2>
+                <p class="stage-concept text-[1.25rem] text-[#1c3d27] font-bold mb-4">[내 인생 모험의 첫걸음]</p>
+                <p class="gb-desc text-[0.95rem] font-bold text-[#0f2416] leading-relaxed break-keep">
+                    작은 보라색 게임보이 하우징 속, 연두색 액정 화면이 내 첫 모험 테마파크였어. 
+                    리아코를 고르고 성도지방을 누비던 그 시절엔, 눈앞의 거친 픽셀 하나하나가 살아있는 생명체처럼 생생했지. 
+                    아직도 진화 음악을 들으면 가슴이 뛰어.
+                </p>
+                <button class="next-btn bg-[#222] text-[#8baf9a] w-full font-courier mt-6 py-3.5 px-8 font-bold border-2 border-[#0f2416] rounded-md transition-all duration-200 cursor-pointer hover:bg-[#0f2416] hover:text-white" onclick="scrollToStage('stage2')">NEXT STAGE ▷</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+       [STAGE 2] 메이플스토리 (헤네시스 파스텔 풍 초원/구름 배경)
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Designing Stage 2 section... -->
+    <section id="stage2" class="min-h-[calc(100vh-80px)] w-screen flex justify-center items-center px-6 py-16 relative bg-gradient-to-b from-[#d8f3dc] to-[#b7e4c7] font-jua">
+        <!-- 헤네시스 초원 나무 레이아웃 요소 -->
+        <div class="absolute bottom-[-20px] left-[-50px] text-[15rem] opacity-15 pointer-events-none select-none max-md:text-[10rem]">🌲</div>
+        <div class="absolute bottom-[80px] right-[-40px] text-[11rem] opacity-15 pointer-events-none select-none max-md:text-[8rem]">🌳</div>
+
+        <div class="maple-window bg-white/95 border-4 border-[#ff793f] rounded-2xl w-full max-w-[600px] text-[#2c3e50] shadow-[0_12px_0_rgba(220,100,40,0.2)] overflow-hidden relative z-10">
+            <div class="maple-header bg-[#ff793f] px-4 py-2.5 text-white flex justify-between items-center text-[0.9rem]">
+                <span>🍁 MapleChronicle.exe</span>
+                <span>[－] [ㅁ] [Ｘ]</span>
+            </div>
+            <div class="maple-body p-10 max-sm:p-6 text-center">
+                <!-- 정밀 복각 그라데이션 주황버섯 SVG 자산 -->
+                <svg class="maple-graphic w-[120px] h-[100px] mx-auto mb-6 animate-mushroom-float" viewBox="0 0 120 100">
+                    <defs>
+                        <linearGradient id="mushroomGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ff793f" />
+                            <stop offset="100%" stop-color="#d35400" />
+                        </linearGradient>
+                    </defs>
+                    <!-- 버섯 기둥 (몸통) -->
+                    <path d="M40 60 C40 85, 80 85, 80 60 Z" fill="#fff5eb" stroke="#3e2723" stroke-width="3.5" />
+                    <!-- 버섯 갓 -->
+                    <path d="M15 60 C10 15, 110 15, 105 60 C90 65, 30 65, 15 60 Z" fill="url(#mushroomGrad)" stroke="#3e2723" stroke-width="3.5" />
+                    <!-- 볼터치 생기 -->
+                    <circle cx="35" cy="54" r="6" fill="#ffb3ba" opacity="0.8" />
+                    <circle cx="85" cy="54" r="6" fill="#ffb3ba" opacity="0.8" />
+                    <!-- 눈동자 -->
+                    <ellipse cx="48" cy="49" rx="3.5" ry="5.5" fill="#3e2723" />
+                    <ellipse cx="72" cy="49" rx="3.5" ry="5.5" fill="#3e2723" />
+                    <!-- 노란 갓 무늬 점 -->
+                    <circle cx="45" cy="28" r="5" fill="#ffeb3b" opacity="0.9" />
+                    <circle cx="75" cy="26" r="4.5" fill="#ffeb3b" opacity="0.9" />
+                </svg>
+                <div class="stage-tag text-[0.8rem] tracking-[3px] uppercase text-black/50 mb-1 font-bold">STAGE 02 • 2003</div>
+                <h2 class="maple-title text-[2.6rem] font-bold text-[#ff793f] mb-4 font-dohyeon">메이플스토리</h2>
+                <p class="stage-concept text-[1.25rem] text-[#e65100] font-bold mb-6">"처음으로 다른 모험가들을 만나다"</p>
+                <p class="stage-desc text-[1.05rem] leading-[1.7] break-keep text-[#2c3e50] font-medium">
+                    주황버섯을 잡고 헤네시스 사냥터에 앉아 있으면 시간 가는 줄 몰랐던 시절이야. 
+                    "님 인맥 구함?" 한마디에 친구가 되고, 초록색 숲 배경 속에서 다 함께 수다를 떨던 따뜻함. 
+                    모니터를 넘어 사람과 연결되는 설렘을 처음 가르쳐준 세상이었어.
+                </p>
+                <button class="next-btn bg-[#ff793f] text-white w-full mt-8 py-3.5 px-8 font-bold rounded-md shadow-[0_4px_0_#cb5320] transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_6px_0_#cb5320]" onclick="scrollToStage('stage3')">NEXT STAGE ▷</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+       [STAGE 3] 리그 오브 레전드 (소환사의 협곡 마법 서킷 회로)
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Designing Stage 3 section... -->
+    <section id="stage3" class="min-h-[calc(100vh-80px)] w-screen flex justify-center items-center px-6 py-16 relative bg-[radial-gradient(circle_at_center,#0a1428_0%,#050b14_100%)] font-gothic">
+        <!-- 협곡 백그라운드 그리드 데코레이션 -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(0,90,130,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(0,90,130,0.04)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none"></div>
+
+        <div class="lol-frame border-2 border-[#c8aa6e] bg-[#091428] w-full max-w-[650px] p-12 max-sm:p-6 text-center relative -skew-y-1.5 shadow-[0_0_30px_rgba(0,90,130,0.4)] z-10">
+            <!-- 고해상도 매직 쉴드 골드 크레스트 L 로고 SVG 자산 -->
+            <svg class="w-[80px] h-[80px] mx-auto mb-6 filter drop-shadow-[0_0_12px_#00beff]" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#005a82" stroke-width="2" stroke-dasharray="4 4" />
+                <polygon points="60,10 110,60 60,110 10,60" fill="#091428" stroke="#c8aa6e" stroke-width="3" />
+                <polygon points="60,25 95,60 60,95 25,60" fill="#005a82" stroke="#00beff" stroke-width="2" />
+                <circle cx="60" cy="60" r="14" fill="#091428" stroke="#c8aa6e" stroke-width="2" />
+                <text x="60" y="68" font-family="'Orbitron', sans-serif" font-size="24" font-weight="900" fill="#f0e6d2" text-anchor="middle" style="text-shadow: 0 0 6px #c8aa6e;">L</text>
+            </svg>
+            <div class="stage-tag text-[0.8rem] tracking-[3px] uppercase text-[#c8aa6e] mb-1 font-bold">STAGE 03 • 2011</div>
+            <h2 class="lol-title text-[2.8rem] font-extrabold text-[#f0e6d2] tracking-[1px] mb-4 drop-shadow-[0_0_10px_rgba(200,170,110,0.3)]">리그 오브 레전드</h2>
+            <p class="stage-concept text-[1.25rem] text-[#00beff] font-bold mb-6">"치열하게 경쟁하고 함께 웃었던 전장"</p>
+            <p class="stage-desc text-[1.05rem] leading-[1.7] text-white/90 break-keep font-medium">
+                소환사의 협곡에서 보낸 밤들은 뜨거웠고 치열했어. 
+                친구들과 피시방에 모여 "나이스!"를 외치며 승리와 패배의 짜릿함을 나눴지. 
+                단순한 오락을 넘어 팀워크와 승부욕을 불태우게 한, 내 청춘의 가장 강렬한 메탈릭 전장이야.
+            </p>
+            <button class="next-btn bg-transparent text-[#c8aa6e] border-2 border-[#c8aa6e] w-full mt-8 py-3.5 px-8 font-bold uppercase rounded-md transition-all duration-200 cursor-pointer hover:bg-[#c8aa6e] hover:text-[#091428]" onclick="scrollToStage('stage4')">NEXT STAGE ▷</button>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+       [STAGE 4] 젤다의 전설 BotW (하이랄 지평선 및 고대 산맥 실루엣)
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Designing Stage 4 section... -->
+    <section id="stage4" class="min-h-[calc(100vh-80px)] w-screen flex justify-center items-center px-6 py-16 relative bg-gradient-to-b from-[#bfe3ed] via-[#e0f2f1] to-[#ebf7f9] text-navy-dark">
+        <!-- 하이랄 산맥 실루엣 데코레이션 -->
+        <div class="absolute bottom-0 left-0 w-full h-[220px] bg-gradient-to-b from-transparent to-[#64b5f6]/10 [clip-path:polygon(0_100%,15%_72%,28%_85%,48%_48%,68%_78%,82%_64%,100%_100%)] pointer-events-none"></div>
+
+        <div class="switch-hardware-box flex w-full max-w-[750px] h-[440px] max-md:h-auto max-md:flex-col bg-[#1a1b1e] rounded-[24px] shadow-[0_25px_50px_rgba(0,0,0,0.25)] overflow-hidden border-4 border-[#23374d] relative z-10">
+            <!-- L Joy-Con -->
+            <div class="hardware-joycon-l w-[90px] max-md:w-full max-md:flex-row max-md:py-4 bg-[#00a8cc] border-r-4 max-md:border-r-0 max-md:border-b-4 border-[#23374d] flex flex-col justify-between py-12 items-center">
+                <div class="hw-stick w-8 h-8 bg-[#1a1b1e] rounded-full border-2 border-white/20"></div>
+                <div class="hw-btn-group grid grid-cols-3 gap-1.5 justify-center w-full max-md:w-auto px-4">
+                    <div class="hw-dot w-2.5 h-2.5 bg-[#1a1b1e] rounded-full col-start-2"></div>
+                    <div class="hw-dot w-2.5 h-2.5 bg-[#1a1b1e] rounded-full"></div>
+                    <div class="hw-dot w-2.5 h-2.5 bg-[#1a1b1e] rounded-full col-start-3"></div>
+                </div>
+            </div>
+            
+            <!-- Screen Display Area -->
+            <div class="hardware-screen flex-1 bg-white/85 backdrop-blur-[5px] p-12 max-sm:p-6 flex flex-col justify-center items-center text-center">
+                <!-- 고해상도 시카 고대 문양 눈동자(Sheikah Eye) SVG 자산 -->
+                <svg class="w-[80px] h-[80px] mb-5 filter drop-shadow-[0_0_10px_rgba(0,168,204,0.75)]" viewBox="0 0 100 100">
+                    <path d="M10,50 Q50,20 90,50 Q50,80 10,50 Z" fill="none" stroke="#007a99" stroke-width="5" />
+                    <circle cx="50" cy="50" r="16" fill="#00a8cc" />
+                    <line x1="50" y1="66" x2="50" y2="92" stroke="#007a99" stroke-width="5.5" stroke-linecap="round" />
+                    <line x1="37" y1="62" x2="28" y2="82" stroke="#007a99" stroke-width="5" stroke-linecap="round" />
+                    <line x1="63" y1="62" x2="72" y2="82" stroke="#007a99" stroke-width="5" stroke-linecap="round" />
+                    <polygon points="50,8 43,23 57,23" fill="#00a8cc" />
+                </svg>
+                <div class="stage-tag text-[0.8rem] tracking-[3px] uppercase text-navy-dark/50 mb-1 font-bold">STAGE 04 • 2017</div>
+                <h2 class="zelda-title text-[2.6rem] font-black text-[#007a99] tracking-tighter mb-2">젤다의 전설 BotW</h2>
+                <p class="stage-concept text-[1.25rem] text-[#007a99] font-bold mb-4">"자유라는 단어를 게임으로 배우다"</p>
+                <p class="stage-desc text-[0.98rem] leading-[1.7] text-[#23374d] font-semibold break-keep">
+                    시카 슬레이트를 치켜들고 하이랄 성을 바라보던 첫 순간의 충격을 잊을 수 없어. 
+                    보이는 모든 산을 오르고, 바람을 타고 날아다니며 깨달았지. 
+                    게임이 나에게 이토록 광활하고 고요한 '자유'의 감각을 선물할 수 있다는 걸 말이야.
+                </p>
+                <button class="next-btn bg-[#23374d] text-white rounded-[20px] font-bold mt-6 py-3 px-10 transition-all duration-200 cursor-pointer hover:bg-[#00a8cc] hover:-translate-y-0.5" onclick="scrollToStage('stage5')">NEXT STAGE ▷</button>
+            </div>
+            
+            <!-- R Joy-Con -->
+            <div class="hardware-joycon-r w-[90px] max-md:w-full max-md:flex-row-reverse max-md:py-4 bg-[#ff4d6d] border-l-4 max-md:border-l-0 max-md:border-t-4 border-[#23374d] flex flex-col justify-between py-12 items-center">
+                <div class="hw-btn-group grid grid-cols-3 gap-1.5 justify-center w-full max-md:w-auto px-4">
+                    <div class="hw-dot w-2.5 h-2.5 bg-[#1a1b1e] rounded-full"></div>
+                    <div class="hw-dot w-2.5 h-2.5 bg-[#1a1b1e] rounded-full col-start-2"></div>
+                    <div class="hw-dot w-2.5 h-2.5 bg-[#1a1b1e] rounded-full col-start-3"></div>
+                </div>
+                <div class="hw-stick w-8 h-8 bg-[#1a1b1e] rounded-full border-2 border-white/20"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+       [STAGE 5] 슬레이 더 스파이어 2 (미스터리한 적빛 네온 그라데이션)
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Designing Stage 5 section... -->
+    <section id="stage5" class="min-h-[calc(100vh-80px)] w-screen flex justify-center items-center px-6 py-16 relative bg-[#0f0212] before:content-[''] before:absolute before:inset-0 before:bg-[url('data:image/svg+xml;utf8,<svg_xmlns=%22http://www.w3.org/2000/svg%22_width=%2240%22_height=%2240%22_viewBox=%220_0_40_40%22><path_d=%22M20,0_L40,20_L20,40_L0,20_Z%22_fill=%22%23e63946%22_opacity=%220.025%22/></svg>')] before:bg-[size:40px_40px] after:content-[''] after:absolute after:inset-y-0 after:right-0 after:w-[350px] after:bg-[radial-gradient(circle_at_center,rgba(230,57,70,0.08)_0%,transparent_70%)] after:pointer-events-none">
+        <div class="sts-dashboard bg-[#190520] rounded-xl border-2 border-[#e63946] shadow-[0_0_35px_rgba(230,57,70,0.25)] w-full max-w-[640px] p-12 max-sm:p-6 text-center relative z-10">
+            <div class="sts-deck flex gap-[15px] justify-center mb-8">
+                <!-- Red Card: Ironclad 대검 -->
+                <div class="sts-card-obj w-[55px] h-[85px] rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.6)] flex items-center justify-center bg-[#800f19] border-2 border-[#ff4d6d] shadow-[0_0_15px_rgba(255,77,109,0.4)] -rotate-6 transition-transform duration-200">
+                    <svg class="w-[35px] h-[55px]" viewBox="0 0 40 60">
+                        <path d="M20,10 L24,36 L20,39 L16,36 Z" fill="#ffffff" />
+                        <rect x="18" y="39" width="4" height="12" fill="#ff4d6d" />
+                        <line x1="13" y1="41" x2="27" y2="41" stroke="#ffffff" stroke-width="2.5" />
+                    </svg>
+                </div>
+                <!-- Green Card: Silent 맹독 깃털 날개 -->
+                <div class="sts-card-obj w-[55px] h-[85px] rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.6)] flex items-center justify-center bg-[#0f5e38] border-2 border-[#2ec4b6] shadow-[0_0_15px_rgba(46,196,182,0.4)] -translate-y-2 scale-[1.05] transition-transform duration-200">
+                    <svg class="w-[35px] h-[55px]" viewBox="0 0 40 60">
+                        <path d="M10,25 Q20,10 30,25 Q20,20 10,25 Z" fill="#2ec4b6" />
+                        <path d="M20,20 L20,46" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <!-- Blue Card: Defect 전하 방출 구슬 -->
+                <div class="sts-card-obj w-[55px] h-[85px] rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.6)] flex items-center justify-center bg-[#0b4f6c] border-2 border-[#01baef] shadow-[0_0_15px_rgba(1,186,239,0.4)] rotate-6 transition-transform duration-200">
+                    <svg class="w-[35px] h-[55px]" viewBox="0 0 40 60">
+                        <circle cx="20" cy="28" r="11" fill="none" stroke="#01baef" stroke-width="2.5" />
+                        <circle cx="20" cy="28" r="5" fill="#ffffff" />
+                        <path d="M17,14 L23,14 L19,22 L25,22 L17,38 L20,26 L16,26 Z" fill="#01baef" transform="scale(0.7) translate(8, 8)" />
+                    </svg>
+                </div>
+            </div>
+            <div class="stage-tag text-[0.8rem] tracking-[3px] uppercase text-[#ffb7b2] mb-1 font-bold">STAGE 05 • 2026</div>
+            <h2 class="sts-title text-[2.8rem] font-black text-[#e63946] drop-shadow-[0_0_10px_rgba(230,57,70,0.4)] mb-6 font-sans">슬레이 더 스파이어 2</h2>
+            <p class="stage-concept text-[1.25rem] text-[#ff4d6d] font-bold mb-4">"카드를 고르는 매 순간이 즐거운 지금"</p>
+            <p class="stage-desc text-[1.05rem] leading-[1.7] text-white/90 break-keep font-medium">
+                현대적인 다크 판타지 스타일로 돌아온 탑의 세계에서 나는 여전히 등반 중이야. 
+                매 턴 최선의 카드를 고르고 시너지를 고민하는 뇌지컬의 재미. 
+                내 선택 하나하나가 역사를 만드는, 지금 가장 몰입해 있는 완벽한 덱빌딩의 세계지.
+            </p>
+            <button class="next-btn bg-[#e63946] text-white w-full mt-8 py-3.5 px-8 font-bold rounded-md transition-all duration-200 cursor-pointer hover:bg-white hover:text-[#e63946]" onclick="scrollToStage('outro-transition')">FINAL STEP ▷</button>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+       [MPA ROUTE TRANSITION OUTRO] - 추천 페이지 전환 유도 브릿지
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Transitioning smoothly to the final route... -->
+    <section id="outro-transition" class="min-h-[calc(100vh-80px)] w-screen flex justify-center items-center px-6 py-24 bg-[#050508]">
+        <div class="outro-card max-w-[680px] w-full bg-gradient-to-br from-[#131522] to-[#0a0b14] border-2 border-dashed border-[#00ff66]/30 rounded-[20px] p-16 max-sm:p-8 text-center shadow-[0_15px_40px_rgba(0,0,0,0.5)]">
+            <h2 class="outro-title text-[2.2rem] font-black mb-4 text-white">여러분의 <span class="text-brand drop-shadow-[0_0_10px_rgba(0,255,102,0.3)]">인생 게임</span>은 무엇인가요?</h2>
+            <p class="outro-desc text-[1.1rem] text-[#a5b4fc] opacity-85 leading-relaxed mb-10 break-keep">
+                한 게이머의 20여 년에 달하는 모험기는 여기까지입니다.<br>
+                이제 당신의 이야기를 들려주세요. 하단의 버튼을 통해 이동하여<br>
+                당신의 심장을 뛰게 했던 세계를 연대기 보드에 기록해 보세요!
+            </p>
+            <a href="recommend.html" class="recommend-route-btn inline-flex items-center gap-3 bg-brand text-navy-dark text-[1.2rem] font-extrabold px-12 py-5 rounded-[30px] no-underline shadow-[0_0_20px_rgba(0,255,102,0.4)] transition-all duration-300 hover:bg-white hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] hover:-translate-y-[3px]">
+                인생 게임 추천하러 가기 ▷
+            </a>
+        </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+       [JAVASCRIPT EFFECTS]
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Injecting smooth scrolling mechanics... -->
+    <script>
+        // 다음 스테이지 ID를 매개변수로 받아 해당 위치로 부드러운 오토 스크롤을 트리거하는 함수
+        function scrollToStage(targetId) {
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 게임 연대기 - Start</title>
+    <!-- 프리텐다드 및 게이밍 테마 전용 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Pretendard:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // STREAMING_CHUNK: Configuring custom Tailwind brand tokens...
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#00ff66',
+                        'brand-blue': '#00beff',
+                        navy: {
+                            dark: '#050508',
+                            light: '#111224',
+                            border: '#232742',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    },
+                    keyframes: {
+                        textBlink: {
+                            '0%': { opacity: '0.3' },
+                            '100%': { opacity: '1' }
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.3' }
+                        },
+                        bounce: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(6px)' }
+                        }
+                    },
+                    animation: {
+                        'text-blink': 'textBlink 1.2s infinite alternate',
+                        'start-blink': 'blink 1.5s infinite',
+                        'bounce-cue': 'bounce 1.5s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* STREAMING_CHUNK: Integrating classic active line glows with Tailwind... */
+        /* 하단 언더라인 네온 펄스 효과는 순수 CSS 애니메이션으로 정밀 보존 */
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: #00ff66;
+            border-radius: 2px;
+            box-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @media (max-width: 900px) {
+            .nav-link.active::after {
+                bottom: -5px;
+            }
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.6; box-shadow: 0 0 8px #00ff66; }
+            to { opacity: 1; box-shadow: 0 0 15px #00ff66, 0 0 25px #00ff66; }
+        }
+
+        /* 신규 카드 진입용 스케일-인 애니메이션 */
+        .animate-card-scale-in {
+            animation: cardScaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardScaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-navy-dark text-white font-sans min-h-screen pt-[80px] overflow-x-hidden">
+
+    <!-- -------------------------------------------------------------
+       [NAVBAR COMPONENT] - index.html과 완전 호환 탑바 (이용자 추천 탭 활성)
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Rendering the synchronized high-tech navigation... -->
+    <nav class="arcade-navbar fixed top-0 left-0 w-full h-[70px] max-[900px]:h-auto max-[900px]:py-3 bg-[#0d0e16]/85 backdrop-blur-[12px] border-b border-white/5 z-[9999] flex items-center justify-center shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300">
+        <div class="nav-container w-full max-w-[1200px] flex items-center justify-between px-8 max-[900px]:px-4 h-full max-[900px]:flex-col max-[900px]:justify-center max-[900px]:gap-[5px]">
+            <a href="index.html" class="nav-brand font-orbitron text-[1.4rem] max-[900px]:text-[1.2rem] font-black text-white no-underline tracking-[3px] flex items-center gap-2 transition-all duration-300 hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] max-[900px]:mb-2">
+                GAMER'S <span class="text-brand drop-shadow-[0_0_10px_rgba(0,255,102,0.5)]">ODYSSEY</span>
+            </a>
+            <ul class="nav-menu flex items-center gap-6 list-none h-full max-[900px]:w-screen max-[900px]:px-4 max-[900px]:pb-2 max-[900px]:overflow-x-auto max-[900px]:justify-start max-[900px]:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <li class="nav-item h-full flex items-center">
+                    <a href="index.html" class="nav-link text-[0.95rem] font-semibold text-white/70 no-underline px-4 py-2 rounded-md relative transition-all duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap hover:text-white hover:bg-white/5" id="link-index">초기화면</a>
+                </li>
+                <li class="nav-item h-full flex items-center">
+                    <a href="games.html" class="nav-link text-[0.95rem] font-semibold text-white/70 no-underline px-4 py-2 rounded-md relative transition-all duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap hover:text-white hover:bg-white/5" id="link-games">게임소개</a>
+                </li>
+                <li class="nav-item h-full flex items-center">
+                    <a href="recommend.html" class="nav-link active text-[0.95rem] font-bold text-brand drop-shadow-[0_0_10px_rgba(0,255,102,0.4)] bg-brand/5 no-underline px-4 py-2 rounded-md relative transition-all duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap" id="link-recommend">이용자 추천</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- -------------------------------------------------------------
+       [MAIN RECOMMENDATION ZONE]
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Constructing recommendation board headers... -->
+    <main class="workspace max-w-[1100px] mx-auto px-6 max-sm:px-4 py-12">
+        <!-- 상단 인트로 헤더 -->
+        <header class="recommend-intro text-center mb-16">
+            <span class="nav-brand font-orbitron text-[1.8rem] max-sm:text-[1.4rem] font-black text-white justify-center tracking-[3px] flex items-center gap-2 mb-4">
+                GAMER'S <span class="text-brand drop-shadow-[0_0_10px_rgba(0,255,102,0.5)]">ODYSSEY BOARD</span>
+            </span>
+            <h1 class="text-4xl max-sm:text-2xl font-black mb-4 tracking-tight bg-gradient-to-r from-white to-[#a5b4fc] bg-clip-text text-transparent">여러분의 인생 게임을 들려주세요</h1>
+            <p class="text-lg max-sm:text-sm leading-relaxed text-[#858a9f] break-keep">
+                수많은 컨트롤러를 거쳐 가슴 깊숙한 곳에 남아있는 단 하나의 세계.<br>
+                당신을 울고 웃게 만들었던 소중한 플레이 흔적을 연대기 보드에 영구히 새겨 보세요.
+            </p>
+        </header>
+
+        <!-- 아케이드 추천 작성 폼 카드 -->
+        <!-- STREAMING_CHUNK: Designing custom form board using Tailwind properties... -->
+        <section class="input-board bg-gradient-to-br from-[#121424] to-[#0c0d18] border-2 border-navy-border rounded-[20px] p-10 max-sm:p-6 shadow-[0_15px_30px_rgba(0,0,0,0.5)] relative mb-16">
+            <!-- 네온 플랫 가로 튜브 데코 -->
+            <div class="absolute top-0 left-1/10 right-1/10 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-brand to-transparent"></div>
+            
+            <form id="recommendForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-grid grid grid-cols-2 max-md:grid-cols-1 gap-6 mb-6">
+                    <!-- 유저 정보 -->
+                    <div class="input-container flex flex-col gap-2 text-left">
+                        <label for="authorInput" class="font-orbitron text-sm font-bold text-[#858a9f] tracking-[1px]">PLAYER NAME</label>
+                        <input type="text" id="authorInput" class="input-box bg-navy-dark border border-[#2e3454] rounded-lg p-3.5 text-white text-base outline-none transition-all duration-200 focus:border-brand focus:shadow-[0_0_10px_rgba(0,255,102,0.15)]" placeholder="게이머 네임을 입력하세요">
+                    </div>
+                    <!-- 게임 타이틀 -->
+                    <div class="input-container flex flex-col gap-2 text-left">
+                        <label for="titleInput" class="font-orbitron text-sm font-bold text-[#858a9f] tracking-[1px]">GAME TITLE</label>
+                        <input type="text" id="titleInput" class="input-box bg-navy-dark border border-[#2e3454] rounded-lg p-3.5 text-white text-base outline-none transition-all duration-200 focus:border-brand focus:shadow-[0_0_10px_rgba(0,255,102,0.15)]" placeholder="인생작 게임명을 입력하세요">
+                    </div>
+                </div>
+
+                <!-- 플랫폼 유형 선택 -->
+                <div class="input-container flex flex-col gap-2 text-left mb-6">
+                    <label class="font-orbitron text-sm font-bold text-[#858a9f] tracking-[1px] mb-1">PLATFORM TYPE</label>
+                    <div class="category-selector flex gap-3 flex-wrap">
+                        <input type="radio" name="platform" id="platPc" class="peer/pc hidden" value="PC" checked>
+                        <label for="platPc" class="category-label bg-navy-dark border border-[#2e3454] px-5 py-2.5 rounded-full cursor-pointer text-[0.85rem] font-bold text-[#858a9f] transition-all duration-200 peer-checked/pc:bg-brand peer-checked/pc:text-navy-dark peer-checked/pc:border-brand peer-checked/pc:shadow-[0_0_10px_rgba(0,255,102,0.3)]">DESKTOP PC</label>
+
+                        <input type="radio" name="platform" id="platConsole" class="peer/console hidden" value="CONSOLE">
+                        <label for="platConsole" class="category-label bg-navy-dark border border-[#2e3454] px-5 py-2.5 rounded-full cursor-pointer text-[0.85rem] font-bold text-[#858a9f] transition-all duration-200 peer-checked/console:bg-brand peer-checked/console:text-navy-dark peer-checked/console:border-brand peer-checked/console:shadow-[0_0_10px_rgba(0,255,102,0.3)]">CONSOLE</label>
+
+                        <input type="radio" name="platform" id="platPortable" class="peer/portable hidden" value="PORTABLE">
+                        <label for="platPortable" class="category-label bg-navy-dark border border-[#2e3454] px-5 py-2.5 rounded-full cursor-pointer text-[0.85rem] font-bold text-[#858a9f] transition-all duration-200 peer-checked/portable:bg-brand peer-checked/portable:text-navy-dark peer-checked/portable:border-brand peer-checked/portable:shadow-[0_0_10px_rgba(0,255,102,0.3)]">PORTABLE</label>
+
+                        <input type="radio" name="platform" id="platRetro" class="peer/retro hidden" value="RETRO">
+                        <label for="platRetro" class="category-label bg-navy-dark border border-[#2e3454] px-5 py-2.5 rounded-full cursor-pointer text-[0.85rem] font-bold text-[#858a9f] transition-all duration-200 peer-checked/retro:bg-brand peer-checked/retro:text-navy-dark peer-checked/retro:border-brand peer-checked/retro:shadow-[0_0_10px_rgba(0,255,102,0.3)]">RETRO PIXEL</label>
+                    </div>
+                </div>
+
+                <!-- 추천 후기 서술 -->
+                <div class="input-container flex flex-col gap-2 text-left mb-8">
+                    <label for="storyInput" class="font-orbitron text-sm font-bold text-[#858a9f] tracking-[1px]">ODYSSEY STORY</label>
+                    <textarea id="storyInput" class="input-box bg-navy-dark border border-[#2e3454] rounded-lg p-3.5 text-white text-base outline-none transition-all duration-200 focus:border-brand focus:shadow-[0_0_10px_rgba(0,255,102,0.15)] resize-none" rows="4" placeholder="해당 게임 속에서 겪었던 뭉클한 모험이나 추억, 매력 포인트 한 줄을 작성해 주세요."></textarea>
+                </div>
+
+                <button type="submit" class="board-submit-btn bg-gradient-to-br from-brand to-[#00bc50] text-navy-dark border-none py-4 px-12 rounded-lg text-lg font-black cursor-pointer shadow-[0_5px_15px_rgba(0,255,102,0.2)] transition-all duration-200 w-full hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,255,102,0.35)]">보드 연대기에 새기기</button>
+            </form>
+        </section>
+
+        <!-- 필터 컨트롤 바 -->
+        <!-- STREAMING_CHUNK: Loading interactive platform filtering buttons... -->
+        <section class="board-filters flex gap-3 justify-center mb-10 flex-wrap">
+            <button class="filter-btn bg-[#121424] border border-navy-border text-brand bg-brand/10 border-brand shadow-[0_0_10px_rgba(0,255,102,0.2)] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand" onclick="filterPlatform('ALL', this)">ALL CATEGORIES</button>
+            <button class="filter-btn bg-[#121424] border border-navy-border text-[#858a9f] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand hover:shadow-[0_0_10px_rgba(0,255,102,0.2)]" onclick="filterPlatform('PC', this)">PC</button>
+            <button class="filter-btn bg-[#121424] border border-navy-border text-[#858a9f] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand hover:shadow-[0_0_10px_rgba(0,255,102,0.2)]" onclick="filterPlatform('CONSOLE', this)">CONSOLE</button>
+            <button class="filter-btn bg-[#121424] border border-navy-border text-[#858a9f] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand hover:shadow-[0_0_10px_rgba(0,255,102,0.2)]" onclick="filterPlatform('PORTABLE', this)">PORTABLE</button>
+            <button class="filter-btn bg-[#121424] border border-navy-border text-[#858a9f] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand hover:shadow-[0_0_10px_rgba(0,255,102,0.2)]" onclick="filterPlatform('RETRO', this)">RETRO</button>
+        </section>
+
+        <!-- 추천 보드 그리드 카드 목록 -->
+        <!-- STREAMING_CHUNK: Rendering grid item list... -->
+        <section class="board-grid grid grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 gap-6" id="boardGrid">
+            <!-- 기본 데이터 카드 1 -->
+            <article class="recommend-card bg-navy-light border border-navy-border rounded-2xl p-7 text-left flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_10px_25px_rgba(0,255,102,0.05)]" data-platform="PC">
+                <div class="card-top flex justify-between items-center mb-5">
+                    <span class="card-tag bg-brand/10 text-brand px-3 py-1.5 rounded-full text-[0.75rem] font-extrabold font-orbitron">PC</span>
+                    <span class="font-orbitron text-[0.8rem] text-[#858a9f]">ODYSSEY • 01</span>
+                </div>
+                <div>
+                    <h2 class="card-title text-xl font-black mb-2 text-white">스타크래프트</h2>
+                    <p class="card-story text-[0.95rem] leading-relaxed text-[#a5b4fc] opacity-80 mb-8 break-keep">
+                        피시방 문을 열자마자 귀를 자극하던 '빰빠밤' 오프닝 브금과 저그 해츨링 침 뱉는 소리. 내 학창 시절 승부욕의 원천이었던 불후의 명작!
+                    </p>
+                </div>
+                <div class="card-bottom border-t border-white/5 pt-4 flex justify-between items-center">
+                    <span class="card-author text-[0.85rem] text-[#858a9f]">BY 레트로고인물</span>
+                    <button class="like-btn bg-transparent border-none text-[#ff4d6d] text-[0.95rem] font-bold cursor-pointer flex items-center gap-1.5 transition-transform duration-200 hover:scale-110" onclick="addLike(this)">
+                        <svg class="w-[18px] h-[18px] fill-[#ff4d6d]" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>25</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- 기본 데이터 카드 2 -->
+            <article class="recommend-card bg-navy-light border border-navy-border rounded-2xl p-7 text-left flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_10px_25px_rgba(0,255,102,0.05)]" data-platform="RETRO">
+                <div class="card-top flex justify-between items-center mb-5">
+                    <span class="card-tag bg-brand/10 text-brand px-3 py-1.5 rounded-full text-[0.75rem] font-extrabold font-orbitron">RETRO</span>
+                    <span class="font-orbitron text-[0.8rem] text-[#858a9f]">ODYSSEY • 02</span>
+                </div>
+                <div>
+                    <h2 class="card-title text-xl font-black mb-2 text-white">바람의나라</h2>
+                    <p class="card-story text-[0.95rem] leading-relaxed text-[#a5b4fc] opacity-80 mb-8 break-keep">
+                        "넥슨은 다람쥐를 뿌려라!" 외치며 부여성 사냥터를 누비던 도트 감성 온라인. 웅장한 백제 브금과 도토리 줍던 순수했던 밤들.
+                    </p>
+                </div>
+                <div class="card-bottom border-t border-white/5 pt-4 flex justify-between items-center">
+                    <span class="card-author text-[0.85rem] text-[#858a9f]">BY 넥슨보이</span>
+                    <button class="like-btn bg-transparent border-none text-[#ff4d6d] text-[0.95rem] font-bold cursor-pointer flex items-center gap-1.5 transition-transform duration-200 hover:scale-110" onclick="addLike(this)">
+                        <svg class="w-[18px] h-[18px] fill-[#ff4d6d]" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>42</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- 기본 데이터 카드 3 -->
+            <article class="recommend-card bg-navy-light border border-navy-border rounded-2xl p-7 text-left flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_10px_25px_rgba(0,255,102,0.05)]" data-platform="CONSOLE">
+                <div class="card-top flex justify-between items-center mb-5">
+                    <span class="card-tag bg-brand/10 text-brand px-3 py-1.5 rounded-full text-[0.75rem] font-extrabold font-orbitron">CONSOLE</span>
+                    <span class="font-orbitron text-[0.8rem] text-[#858a9f]">ODYSSEY • 03</span>
+                </div>
+                <div>
+                    <h2 class="card-title text-xl font-black mb-2 text-white">디아블로 2</h2>
+                    <p class="card-story text-[0.95rem] leading-relaxed text-[#a5b4fc] opacity-80 mb-8 break-keep">
+                        어두컴컴한 거실 불을 끄고 매 전장을 탐험하던 긴장감. 조던 링을 주웠을 때의 그 쾌감은 어떤 현대 고사양 RPG도 비벼내지 못합니다.
+                    </p>
+                </div>
+                <div class="card-bottom border-t border-white/5 pt-4 flex justify-between items-center">
+                    <span class="card-author text-[0.85rem] text-[#858a9f]">BY 카우방전문</span>
+                    <button class="like-btn bg-transparent border-none text-[#ff4d6d] text-[0.95rem] font-bold cursor-pointer flex items-center gap-1.5 transition-transform duration-200 hover:scale-110" onclick="addLike(this)">
+                        <svg class="w-[18px] h-[18px] fill-[#ff4d6d]" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>31</span>
+                    </button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- [CUSTOM GLASS TOAST COMPONENT] - 경고 팝업 대체 장치 -->
+    <div id="alertToast" class="toast-container fixed top-5 left-1/2 -translate-x-1/2 z-[99999] bg-[#0d0e16]/95 border-2 border-[#e63946] rounded-xl px-8 py-4 shadow-[0_10px_30px_rgba(230,57,70,0.3)] flex items-center gap-3 backdrop-blur-[10px] -translate-y-[100px] transition-transform duration-400 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] pointer-events-none">
+        <span class="toast-icon text-xl text-[#e63946]">⚠️</span>
+        <span id="toastMsg" class="toast-text text-white font-bold text-[0.95rem]">모든 항목을 입력해 주세요!</span>
+    </div>
+
+    <!-- -------------------------------------------------------------
+       [JAVASCRIPT LOGIC & AUDIO ENGINE]
+    ------------------------------------------------------------- -->
+    <!-- STREAMING_CHUNK: Loading synthetic audio engines and card submission logic... -->
+    <script>
+        // Web Audio API 오디오 합성 시스템
+        let audioCtx = null;
+
+        function playSynthTone(frequency, duration, type = 'sine') {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.type = type;
+                osc.frequency.value = frequency;
+
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio play blocked.");
+            }
+        }
+
+        // 1. 하트 클릭 추천 피드백
+        function addLike(btn) {
+            const countSpan = btn.querySelector('span');
+            let likes = parseInt(countSpan.textContent);
+            likes += 1;
+            countSpan.textContent = likes;
+
+            // 상큼한 아케이드 팅글 하이 피치 소리 재생
+            playSynthTone(587.33, 0.1, 'sine'); // D5
+            setTimeout(() => playSynthTone(880.00, 0.25, 'sine'), 60); // A5
+
+            // 하트 모션 임시 증폭 효과
+            btn.style.transform = 'scale(1.3)';
+            setTimeout(() => btn.style.transform = '', 150);
+        }
+
+        // 2. 금기 사항 예외 대안: 커스텀 토스트 알림 노출
+        function showCustomToast(message) {
+            const toast = document.getElementById('alertToast');
+            const toastText = document.getElementById('toastMsg');
+            
+            toastText.textContent = message;
+            toast.classList.add('translate-y-[120px]');
+
+            // 경고용 비프 미들 톤 재생
+            playSynthTone(330, 0.15, 'triangle');
+
+            // 3초 후 토스트 자동 소멸
+            setTimeout(() => {
+                toast.classList.remove('translate-y-[120px]');
+            }, 3000);
+        }
+
+        // 3. 신규 카드 보드 추가 전개
+        let countCardId = 4;
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const author = document.getElementById('authorInput').value.trim();
+            const title = document.getElementById('titleInput').value.trim();
+            const platform = document.querySelector('input[name="platform"]:checked').value;
+            const story = document.getElementById('storyInput').value.trim();
+
+            // 유효성 검사 (alert 쓰지 않고 토스트 대체)
+            if (!author) {
+                showCustomToast('플레이어 이름을 입력해 주세요!');
+                return;
+            }
+            if (!title) {
+                showCustomToast('인생작 게임의 타이틀을 적어 주세요!');
+                return;
+            }
+            if (!story) {
+                showCustomToast('게임에 얽힌 모험 이야기를 들려주세요!');
+                return;
+            }
+
+            // 카드 오브젝트 생성
+            const grid = document.getElementById('boardGrid');
+            const card = document.createElement('article');
+            card.className = 'recommend-card bg-navy-light border border-navy-border rounded-2xl p-7 text-left flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_10px_25px_rgba(0,255,102,0.05)] animate-card-scale-in';
+            card.setAttribute('data-platform', platform);
+
+            card.innerHTML = `
+                <div class="card-top flex justify-between items-center mb-5">
+                    <span class="card-tag bg-brand/10 text-brand px-3 py-1.5 rounded-full text-[0.75rem] font-extrabold font-orbitron">${platform}</span>
+                    <span class="font-orbitron text-[0.8rem] text-[#858a9f]">ODYSSEY • 0${countCardId++}</span>
+                </div>
+                <div>
+                    <h2 class="card-title text-xl font-black mb-2 text-white">${escapeHTML(title)}</h2>
+                    <p class="card-story text-[0.95rem] leading-relaxed text-[#a5b4fc] opacity-80 mb-8 break-keep">${escapeHTML(story)}</p>
+                </div>
+                <div class="card-bottom border-t border-white/5 pt-4 flex justify-between items-center">
+                    <span class="card-author text-[0.85rem] text-[#858a9f]">BY ${escapeHTML(author)}</span>
+                    <button class="like-btn bg-transparent border-none text-[#ff4d6d] text-[0.95rem] font-bold cursor-pointer flex items-center gap-1.5 transition-transform duration-200 hover:scale-110" onclick="addLike(this)">
+                        <svg class="w-[18px] h-[18px] fill-[#ff4d6d]" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>0</span>
+                    </button>
+                </div>
+            `;
+
+            // 생성 효과음 (성공적인 시퀀스 코드)
+            playSynthTone(523.25, 0.1, 'triangle'); // C5
+            setTimeout(() => playSynthTone(659.25, 0.1, 'triangle'), 80); // E5
+            setTimeout(() => playSynthTone(783.99, 0.3, 'square'), 160); // G5
+
+            // 목록 처음에 배치
+            grid.insertBefore(card, grid.firstChild);
+
+            // 입력 폼 초기화
+            document.getElementById('recommendForm').reset();
+        }
+
+        // 4. 플랫폼 분류 필터 구동
+        function filterPlatform(platform, btn) {
+            // 버튼 활성 상태 초기화 후 부여
+            const filters = document.querySelectorAll('.filter-btn');
+            filters.forEach(f => {
+                f.className = 'filter-btn bg-[#121424] border border-navy-border text-[#858a9f] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand hover:shadow-[0_0_10px_rgba(0,255,102,0.2)]';
+            });
+            
+            btn.className = 'filter-btn bg-[#121424] border border-navy-border text-brand bg-brand/10 border-brand shadow-[0_0_10px_rgba(0,255,102,0.2)] px-6 py-2.5 rounded-full cursor-pointer font-bold text-sm transition-all duration-200 hover:bg-brand hover:text-navy-dark hover:border-brand';
+
+            // 카드 리스트 루핑하여 매칭 처리
+            const cards = document.querySelectorAll('.recommend-card');
+            cards.forEach(card => {
+                const cardPlat = card.getAttribute('data-platform');
+                if (platform === 'ALL' || cardPlat === platform) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 필터 전환 비프음
+            playSynthTone(440, 0.08, 'sine');
+        }
+
+        // HTML 이스케이프 유틸리티 (XSS 보안 가드레일)
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
